@@ -524,6 +524,15 @@ class Pack(HomeTest):
             self.assertFalse(os.path.exists(os.path.join(other, "pack.tmp")))
 
 
+class CleanEnv(HomeTest):
+    def test_drops_the_certificate_overrides_of_qgis(self):
+        # QGIS on Windows sets SSL_CERT_DIR to a folder that does not exist; uv 0.12+ then trusts nothing
+        with mock.patch.dict(os.environ, {"SSL_CERT_DIR": r"C:\missing\certs", "SSL_CERT_FILE": "missing.pem"}):
+            env = runtime.clean_env()
+        self.assertNotIn("SSL_CERT_DIR", env)
+        self.assertNotIn("SSL_CERT_FILE", env)
+
+
 class Permissions(HomeTest):
     @unittest.skipIf(runtime.WIN or os.geteuid() == 0, "needs POSIX permissions and a normal user")
     def test_home_writable(self):

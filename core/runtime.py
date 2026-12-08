@@ -196,8 +196,8 @@ def clean_env(extra=None):
     for k in ("PYTHONHOME", "PYTHONPATH", "PYTHONSTARTUP", "PYTHONUSERBASE", "PYTHONEXECUTABLE",
               "VIRTUAL_ENV", "CONDA_PREFIX", "LD_LIBRARY_PATH", "LD_PRELOAD", "DYLD_LIBRARY_PATH",
               "DYLD_FALLBACK_LIBRARY_PATH", "GDAL_DATA", "GDAL_DRIVER_PATH", "PROJ_LIB", "PROJ_DATA",
-              "QT_PLUGIN_PATH", "SSL_CERT_FILE", "CURL_CA_BUNDLE", "REQUESTS_CA_BUNDLE"):
-        env.pop(k, None)
+              "QT_PLUGIN_PATH", "SSL_CERT_FILE", "SSL_CERT_DIR", "CURL_CA_BUNDLE", "REQUESTS_CA_BUNDLE"):
+        env.pop(k, None)    # QGIS on Windows points SSL_CERT_DIR at a missing folder; uv then trusts no certificate
     h = home()
     env.update({"UV_PYTHON_INSTALL_DIR": os.path.join(h, "python"), "UV_CACHE_DIR": os.path.join(h, "cache"),
                 "UV_PYTHON_PREFERENCE": "only-managed", "UV_NO_CONFIG": "1",
